@@ -10,6 +10,7 @@
 #include "pc_camera.h"
 #include "pc_player.h"
 #include "pc_script.h"
+#include "pc_wash.h"
 #include "thread.h"
 
 namespace vp {
@@ -78,6 +79,7 @@ void run() {
         if (!thread_yield(0)) return;
     logf("[pe] un mod se ha enganchado a %s", changed() ? "la actualizacion de guiones" : pc_player_changed() ? "PLAYER_PED_ID" : "la camara");
     do {
+        if (!host_in_pause()) pc_wash_turn();
         if (const Inside in(changed() ? pc_site_mod(kPcFrameCall) : 0, VP_DOES_HOOK); changed() && !held()) reinterpret_cast<MsFn<void, void*>>(g_image + kPcFrameTask)(&g_script);
         if (const Inside in(pc_player_changed() ? pc_site_mod(kPcPlayerCall) : 0, VP_DOES_HOOK); pc_player_changed() && !host_in_pause()) pc_player_turn();
         if (const Inside in(pc_camera_changed() ? pc_site_mod(kPcCameraCall) : 0, VP_DOES_HOOK); !host_in_pause()) pc_camera_turn();

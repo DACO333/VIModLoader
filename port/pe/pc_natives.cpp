@@ -7,6 +7,7 @@
 #include "host_pc_natives.h"
 #include "pc_people.h"
 #include "pc_text.h"
+#include "pc_wash.h"
 
 extern "C" {
 }
@@ -33,6 +34,7 @@ void run(const PcNativeContext* c, uint64_t which) {
     uint64_t cells[kMostArgs];
     if (argc) memcpy(cells, c->args, argc * sizeof *cells);
     if (!pc_people_type(id, cells, argc)) return;
+    pc_wash_heard(id, cells, argc);
     text_init(id);
     for (uint32_t i = 0; i < argc; i++) text_push(cells[i]);
     const uint64_t* const r = text_call();
